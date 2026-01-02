@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management</title>
+</head>
+<body>
+
+<h2>Student Management System</h2>
+
+<form action="student" method="post">
+    <label>ID:</label><br>
+    <input type="text" name="id" required><br><br>
+
+    <label>Name:</label><br>
+    <input type="text" name="name"><br><br>
+
+    <label>Department:</label><br>
+    <input type="text" name="department"><br><br>
+
+    <button type="submit" name="action" value="create">Create</button>
+    <button type="submit" name="action" value="read">Read</button>
+    <button type="submit" name="action" value="update">Update</button>
+    <button type="submit" name="action" value="delete">Delete</button>
+</form>
+
+<br>
+<a href="logout">Logout</a>
+
+</body>
+</html>
