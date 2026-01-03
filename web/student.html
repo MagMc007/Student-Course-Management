@@ -9,13 +9,13 @@
 
 <form action="student" method="post">
     <label>ID:</label><br>
-    <input type="text" name="id" required><br><br>
+    <input type="text" name="id" autocomplete="off"><br><br>
 
     <label>Name:</label><br>
-    <input type="text" name="name"><br><br>
+    <input type="text" name="name" autocomplete="off"><br><br>
 
     <label>Department:</label><br>
-    <input type="text" name="department"><br><br>
+    <input type="text" name="department" autocomplete="off"><br><br>
 
     <button type="submit" name="action" value="create">Create</button>
     <button type="submit" name="action" value="read">Read</button>
@@ -24,7 +24,12 @@
 </form>
 
 <br>
-<a href="logout">Logout</a>
+<div>
+    For Creating a student, please enter the student details.<br>
+    For updating a student, please enter the student details.<br>
+    For deleting a student, please enter only the ID of that student.<br>
+    With the read button, You can see all students data.
+</div>
 
 </body>
 </html>

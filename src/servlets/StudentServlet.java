@@ -56,8 +56,8 @@ public class StudentServlet extends HttpServlet {
                 out.println("<h3>Student List</h3>");
                 while (rs.next()) {
                     out.println(
-                            rs.getInt("id") + " - " +
-                                    rs.getString("name") + " - " +
+                            rs.getInt("id") + " | " +
+                                    rs.getString("name") + " |  " +
                                     rs.getString("department") + "<br>"
                     );
                 }
@@ -75,8 +75,14 @@ public class StudentServlet extends HttpServlet {
                 String sql = "DELETE FROM student WHERE id=?";
                 PreparedStatement ps = con.prepareStatement(sql);
                 ps.setInt(1, Integer.parseInt(request.getParameter("id")));
-                ps.executeUpdate();
-                out.println("<p>Student deleted successfully</p>");
+                // check if an existing id is inserted by admin
+                int rows = ps.executeUpdate();
+
+                if (rows > 0) {
+                    out.println("<p>Student updated successfully</p>");
+                } else {
+                    out.println("<p>No student found with the given ID</p>");
+                }
             }
 
         } catch (Exception e) {
@@ -86,4 +92,5 @@ public class StudentServlet extends HttpServlet {
         RequestDispatcher rd = request.getRequestDispatcher("student.html");
         rd.include(request, response);
     }
+
 }
