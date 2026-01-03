@@ -42,11 +42,11 @@ public class StudentServlet extends HttpServlet {
             if ("create".equals(action)) {
                 String sql = "INSERT INTO student VALUES (?, ?, ?)";
                 PreparedStatement ps = con.prepareStatement(sql);
-                ps.setInt(1, Integer.parseInt(request.getParameter("id")));
+                ps.setString(1,request.getParameter("id"));
                 ps.setString(2, request.getParameter("name"));
                 ps.setString(3, request.getParameter("department"));
                 ps.executeUpdate();
-                out.println("<p>Student inserted successfully</p>");
+                out.println("<p class='success'>Student inserted successfully</p>");
 
             } else if ("read".equals(action)) {
                 String sql = "SELECT * FROM student";
@@ -54,10 +54,11 @@ public class StudentServlet extends HttpServlet {
                 ResultSet rs = ps.executeQuery();
 
                 out.println("<h3>Student List</h3>");
+                out.println("id \t\t\t\t| name\t\t\t\t| department <br><br>");
                 while (rs.next()) {
                     out.println(
-                            rs.getInt("id") + " | " +
-                                    rs.getString("name") + " |  " +
+                            rs.getString("id") + "\t|" +
+                                    rs.getString("name") + "\t|" +
                                     rs.getString("department") + "<br>"
                     );
                 }
@@ -67,26 +68,31 @@ public class StudentServlet extends HttpServlet {
                 PreparedStatement ps = con.prepareStatement(sql);
                 ps.setString(1, request.getParameter("name"));
                 ps.setString(2, request.getParameter("department"));
-                ps.setInt(3, Integer.parseInt(request.getParameter("id")));
-                ps.executeUpdate();
-                out.println("<p>Student updated successfully</p>");
+                ps.setString(3, request.getParameter("id"));
+                // check if trully updated a student
+                int rows = ps.executeUpdate();
+                if (rows > 0) {
+                    out.println("<p class='success'>Student updated successfully</p>");
+                } else {
+                    out.println("<p class='error'>No student found with the provided ID</p>");
+                }
 
             } else if ("delete".equals(action)) {
                 String sql = "DELETE FROM student WHERE id=?";
                 PreparedStatement ps = con.prepareStatement(sql);
-                ps.setInt(1, Integer.parseInt(request.getParameter("id")));
+                ps.setString(1, request.getParameter("id"));
                 // check if an existing id is inserted by admin
                 int rows = ps.executeUpdate();
 
                 if (rows > 0) {
-                    out.println("<p>Student updated successfully</p>");
+                    out.println("<p class='success'>Student deleted successfully</p>");
                 } else {
-                    out.println("<p>No student found with the given ID</p>");
+                    out.println("<p class='error'>No student found with the given ID</p>");
                 }
             }
 
         } catch (Exception e) {
-            out.println("<p>Error: " + e.getMessage() + "</p>");
+            out.println("<p class='error'>Error: " + e.getMessage() + "</p>");
         }
 
         RequestDispatcher rd = request.getRequestDispatcher("student.html");

@@ -1,0 +1,21 @@
+body {
+    margin:0px;
+    padding:0px;
+    background-color: #2b2b2b;
+    color: white;
+    text-align:center;
+}
+
+#in {
+background-color: green;
+padding:10px;
+margin:5px;
+border:1px solid;
+border-radius:5px;
+cursor:pointer;
+}
+
+input {
+padding:10px;
+border-radius:5px;
+}

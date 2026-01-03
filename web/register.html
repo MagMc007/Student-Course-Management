@@ -2,6 +2,7 @@
 <html>
 <head>
     <title>Course Registration</title>
+    <link rel="stylesheet" href="styleAuth.css">
 </head>
 <body>
 
@@ -9,15 +10,15 @@
 
 <form action="register" method="post">
     <label>Student ID:</label><br>
-    <input type="text" name="studentId" required><br><br>
+    <input type="text" name="studentId" required autocomplete="off"><br><br>
 
     <label>Student Name:</label><br>
-    <input type="text" name="studentName" required><br><br>
+    <input type="text" name="studentName" required autocomplete="off"><br><br>
 
     <label>Course Code:</label><br>
-    <input type="text" name="courseCode" required><br><br>
+    <input type="text" name="courseCode" required autocomplete="off"><br><br>
 
-    <input type="submit" value="Register">
+    <input type="submit" value="Register" id="in">
 </form>
 
 </body>

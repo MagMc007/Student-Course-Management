@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <title>Student Management Login</title>
+    <link rel="stylesheet" href="styleAuth.css">
 </head>
 <body>
 
@@ -9,12 +10,12 @@
 
 <form action="login" method="post">
     <label>Username:</label><br>
-    <input type="text" name="username" required><br><br>
+    <input type="text" name="username" required autocomplete="off"><br><br>
 
     <label>Password:</label><br>
-    <input type="password" name="password" required><br><br>
+    <input type="password" name="password" required autocomplete="off"><br><br>
 
-    <input type="submit" value="Login">
+    <input type="submit" value="Login" id="in">
 </form>
 
 </body>

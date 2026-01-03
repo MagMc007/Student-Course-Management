@@ -1,0 +1,48 @@
+body {
+    margin:0px;
+    padding:0px;
+    background-color: #2b2b2b;
+    color: white;
+}
+
+
+input {
+padding:10px;
+border-radius:5px;
+}
+
+button {
+background-color: #b0e0e6;
+cursor:pointer;
+padding:10px;
+margin:5px;
+border:none;
+border-radius:5px;
+font-weight:700;
+
+}
+
+#del{
+background-color:red;
+}
+
+.error {
+background-color: red;
+}
+
+.success {
+background-color:green;
+}
+
+.guide {
+display:flex;
+border-radius:5px;
+}
+
+
+.container {
+display:flex;
+align-items:center;
+padding:30px;}
+
+
